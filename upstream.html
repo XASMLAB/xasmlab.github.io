@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upstream fixes and reports — XASMLAB</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <button class="pill" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+  <nav id="navigation" aria-label="Main">
+    <a class="pill" href="index.html#projects">Projects</a>
+    <a class="pill" href="index.html#method">Method</a>
+    <a class="pill" href="upstream.html" aria-current="page">Upstream</a>
+    <a class="pill" href="index.html#members">Members</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+  <a class="brand" href="index.html" aria-label="XASMLAB home">
+    <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+      <title>XASMLAB</title>
+      <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+      <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+      <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+      <path d="M440 0H459V83H511V100H440Z"/>
+      <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+    </svg>
+  </a>
+  <button class="pill icon" id="theme" aria-label="Switch to light mode" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+  </button>
+</header>
+<main class="archive" id="main">
+  <h1>Upstream fixes and reports</h1>
+    <nav class="counts" aria-label="Reports by program">
+      <a href="#wrf">WRF <span>11</span></a>
+      <a href="#mpas">MPAS <span>8</span></a>
+      <a href="#mitgcm">MITgcm <span>2</span></a>
+      <a href="#gotm">GOTM <span>1</span></a>
+      <a href="#noah">Noah-MP <span>1</span></a>
+      <a href="#lapack">LAPACK <span>1</span></a>
+    </nav>
+  <section id="wrf">
+    <h2>WRF</h2>
+    <table aria-label="WRF">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-28</td><td>RRTMG shortwave: do not treat absorbing ice and snow layers as conservative scatterers</td><td><a href="https://github.com/wrf-model/WRF/pull/2554">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-04</td><td>ndown.exe stops in a real*8 build (configure -r8) at its first input time: "Fortran runtime error: End of record" in the 'CFV' debug write of ndown_em</td><td><a href="https://github.com/wrf-model/WRF/issues/2519">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-04</td><td>ndown_em: message buffer LEN=512 so the 'CFV' debug write fits in real*8 builds (End of record)</td><td><a href="https://github.com/wrf-model/WRF/pull/2520">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-03</td><td>Lightning with iccg_method = 1 stops a real*8 build (configure -r8) at the first lightning call: "Fortran runtime error: End of record" in lightning_driver</td><td><a href="https://github.com/wrf-model/WRF/issues/2517">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-03</td><td>lightning_driver: iccg_method = 1 stops real*8 builds (End of record in an 80-character message)</td><td><a href="https://github.com/wrf-model/WRF/pull/2518">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-11-29</td><td>Noah-MP with nests aborts in real*8 builds (configure -r8): INTEGER cropcat, pgsxy, IRNUMSI/MI/FI use the REAL interp_mask_field / copy_fcnm</td><td><a href="https://github.com/wrf-model/WRF/issues/2510">issue</a></td><td>open</td></tr>
+        <tr><td>2026-11-29</td><td>Spectral nudging: filter water vapor in serial builds (q block preprocessor condition as in the u, v, t and ph blocks)</td><td><a href="https://github.com/wrf-model/WRF/pull/2509">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-11-29</td><td>Noah-MP nests: integer nest functions for the INTEGER crop and irrigation fields (real*8 builds corrupted the heap)</td><td><a href="https://github.com/wrf-model/WRF/pull/2511">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-11-28</td><td>Spectral nudging (grid_fdda = 2) crashes in real*8 builds (configure -r8 / USE_DOUBLE): REAL(8) arrays passed to the real(kind=4) FFTPACK5 routines</td><td><a href="https://github.com/wrf-model/WRF/issues/2506">issue</a></td><td>open</td></tr>
+        <tr><td>2026-11-28</td><td>Spectral nudging leaves the water-vapor differences unfiltered in serial builds (`#ifdef DM_PARALLEL` instead of `#if ( defined( DM_PARALLEL ) &amp;&amp; ( ! defined( STUBMPI ) ) )` in the q block)</td><td><a href="https://github.com/wrf-model/WRF/issues/2508">issue</a></td><td>open</td></tr>
+        <tr><td>2026-11-28</td><td>Spectral nudging: real(kind=4) work arrays for the FFTPACK5 calls (fixes real*8 builds)</td><td><a href="https://github.com/wrf-model/WRF/pull/2507">pull request</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="mpas">
+    <h2>MPAS</h2>
+    <table aria-label="MPAS">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-29</td><td>SMIOL: integer overflow in transfer_field can silently write or read wrong values</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/issues/1569">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-24</td><td>mpas_halo: a task with nothing to send skips its receives (MPI_ERR_TRUNCATE on some partitions, since v8.4.0)</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/issues/1567">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-24</td><td>Do not skip the receives of a task with nothing to send in mpas_halo</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1568">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-18</td><td>Set inactive moist species to zero and check the rain bucket alarm when convection is off</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1564">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-16</td><td>MYNN: convert snow with 1+qv in bl_mynn_pre_run</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1563">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-05</td><td>Physics configuration bugs found in v8.4.2 (radiation, MYNN, switched-off schemes, Noah-MP)</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/issues/1560">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-05</td><td>Compute rqvdynten for cu_tiedtke in atm_srk3 again</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1559">pull request</a></td><td>open</td></tr>
+        <tr><td>2026-12-05</td><td>Allocate and set xlat_p for rrtmg_lw in the longwave driver</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1561">pull request</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="mitgcm">
+    <h2>MITgcm</h2>
+    <table aria-label="MITgcm">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-28</td><td>Curvature terms have the wrong sign on the cylindrical grid (flux form)</td><td><a href="https://github.com/MITgcm/MITgcm/issues/1070">issue</a></td><td>open</td></tr>
+        <tr><td>2026-12-28</td><td>Fix sign of curvature terms on cylindrical grid (pkg/mom_fluxform)</td><td><a href="https://github.com/MITgcm/MITgcm/pull/1071">pull request</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="gotm">
+    <h2>GOTM</h2>
+    <table aria-label="GOTM">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-28</td><td>`iw: method: large` has no effect with the second-order closure (also in the ows_papa case)</td><td><a href="https://github.com/gotm-model/gotm/issues/91">issue</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="noah">
+    <h2>Noah-MP</h2>
+    <table aria-label="Noah-MP">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-23</td><td>Chen97 surface drag option (OptSurfaceDrag = 2): friction velocity does not scale with the wind speed</td><td><a href="https://github.com/NCAR/noahmp/issues/280">issue</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="lapack">
+    <h2>LAPACK</h2>
+    <table aria-label="LAPACK">
+      <thead><tr><th>Date</th><th>Title</th><th>Link</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-19</td><td>DROTG/SROTG: c**2 + s**2 /= 1 for subnormal inputs</td><td><a href="https://github.com/Reference-LAPACK/lapack/issues/1547">issue</a></td><td>open</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer id="contact">
+  <div class="contact"><h2>Contact</h2><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></div>
+  <div class="legal">
+    <a href="index.html">
+      <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+        <title>XASMLAB</title>
+        <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+        <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+        <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+        <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+        <path d="M440 0H459V83H511V100H440Z"/>
+        <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+        <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+      </svg>
+      <span>— Xassembly Laboratory</span>
+    </a>
+    <p>The projects are GPL-3.0 (see each repository).<br>Developed with help from AI coding assistants.</p>
+  </div>
+</footer>
+</body>
+</html>

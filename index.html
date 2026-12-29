@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="colour">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XASMLAB — Xassembly Laboratory</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/wind.js" defer></script>
+  <script src="assets/mesh.js" defer></script>
+  <script src="assets/cells.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <button class="pill" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+  <nav id="navigation" aria-label="Main">
+    <a class="pill" href="#projects">Projects</a>
+    <a class="pill" href="#method">Method</a>
+    <a class="pill" href="#upstream">Upstream</a>
+    <a class="pill" href="#members">Members</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+  <a class="brand" href="index.html" aria-label="XASMLAB home">
+    <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+      <title>XASMLAB</title>
+      <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+      <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+      <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+      <path d="M440 0H459V83H511V100H440Z"/>
+      <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+      <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+    </svg>
+  </a>
+  <button class="pill icon" id="theme" aria-label="Switch to light mode" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+  </button>
+</header>
+<div class="cover">
+  <a class="panel wind" href="https://cppwrf.org">
+    <img src="assets/cppwrf-wind.webp" width="2560" height="2560" alt="" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+    <span>CPPWRF</span>
+  </a>
+  <a class="panel cells" href="https://github.com/Xassemblianist/CPPMPAS">
+    <div class="field">
+      <img src="assets/cppmpas-vapour.webp" width="2560" height="2560" alt="" fetchpriority="high">
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <span>CPPMPAS</span>
+  </a>
+  <div class="controls">
+    <button id="motion" class="pill icon" aria-label="Pause image motion" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+    </button>
+    <a href="#main" class="pill down">Scroll down <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    <button class="pill" id="colour" hidden>Mono</button>
+  </div>
+</div>
+<main id="main">
+  <div class="intro">
+    <h1>Xassembly Laboratory</h1>
+    <p class="summary">We port weather models to C++ and CUDA with identical results, and we send fixes to the models we work with.</p>
+  </div>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="pair projects">
+      <article>
+        <h3>CPPWRF</h3>
+        <p>A C++20 and CUDA port of WRF-ARW 4.8.0. Results match WRF bit for bit in verified FP32 and FP64 configurations on CPU and NVIDIA GPU.</p>
+        <p class="release">Release <strong>v1.8.6</strong> <time datetime="2026-12-22">22 Dec 2026</time></p>
+        <div class="links"><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a><a href="https://cppwrf.org">cppwrf.org</a></div>
+      </article>
+      <article>
+        <h3>CPPMPAS</h3>
+        <p>A C++20 and CUDA port of MPAS-Atmosphere 8.4.2. Results match the Fortran model bit for bit in verified configurations on CPU and NVIDIA GPU.</p>
+        <p class="release">Release <strong>v1.2.2</strong> <time datetime="2026-12-23">23 Dec 2026</time></p>
+        <div class="links"><a href="https://github.com/Xassemblianist/CPPMPAS">GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <div class="pair method">
+      <div>
+        <h3>Why the last bit matters</h3>
+        <p>At zero tolerance, one different bit fails the comparison. Faster code must pass the same test.</p>
+      </div>
+      <figure class="bits">
+        <div class="row"><span>Original</span><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><i>0</i></div>
+        <div class="row"><span>Port</span><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><button id="bit" aria-label="Flip last bit, currently 0" disabled>0</button></div>
+        <figcaption><b>Fig. 1</b> <label for="bit">Flip the last bit</label> <output for="bit" aria-live="polite">identical</output></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="upstream">
+    <h2>Upstream fixes and reports</h2>
+    <nav class="counts" aria-label="Reports by program">
+      <a href="upstream.html#wrf">WRF <span>11</span></a>
+      <a href="upstream.html#mpas">MPAS <span>8</span></a>
+      <a href="upstream.html#mitgcm">MITgcm <span>2</span></a>
+      <a href="upstream.html#gotm">GOTM <span>1</span></a>
+      <a href="upstream.html#noah">Noah-MP <span>1</span></a>
+      <a href="upstream.html#lapack">LAPACK <span>1</span></a>
+    </nav>
+    <a class="all" href="upstream.html">All fixes and reports <span aria-hidden="true">→</span></a>
+  </section>
+  <section id="members">
+    <h2>Members</h2>
+    <p>Ömer Kaan Yılmaz <a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+  </section>
+</main>
+<footer id="contact">
+  <div class="contact"><h2>Contact</h2><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></div>
+  <div class="legal">
+    <a href="index.html">
+      <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
+        <title>XASMLAB</title>
+        <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
+        <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+        <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
+        <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
+        <path d="M440 0H459V83H511V100H440Z"/>
+        <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
+        <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
+      </svg>
+      <span>— Xassembly Laboratory</span>
+    </a>
+    <p>The projects are GPL-3.0 (see each repository).<br>Developed with help from AI coding assistants.</p>
+  </div>
+</footer>
+</body>
+</html>
