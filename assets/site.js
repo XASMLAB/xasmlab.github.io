@@ -27,18 +27,6 @@ theme.addEventListener('click', () => {
   }
 });
 
-const motion = document.querySelector('#motion');
-if (motion) {
-  motion.hidden = false;
-  describe(motion, 'Pause image motion');
-  root.classList.add('moving');
-  motion.addEventListener('click', () => {
-    const paused = root.classList.toggle('paused');
-    document.dispatchEvent(new Event("motionchange"));
-    describe(motion, paused ? 'Resume image motion' : 'Pause image motion');
-  });
-}
-
 const bit = document.querySelector('#bit');
 if (bit) {
   const figure = bit.closest('figure');
@@ -61,7 +49,7 @@ if (colour) {
 }
 
 const menu = document.querySelector('#menu');
-const header = menu.closest('header');
+const header = menu.closest('header, .bar');
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.textContent = open ? 'Close' : 'Menu';

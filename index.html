@@ -4,24 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XASMLAB — Xassembly Laboratory</title>
+  <meta name="description" content="We port weather models to C++ and CUDA with identical results, and we send fixes to the models we work with.">
+  <link rel="canonical" href="https://xasmlab.github.io/">
+  <meta property="og:site_name" content="XASMLAB">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XASMLAB, Xassembly Laboratory">
+  <meta property="og:description" content="We port weather models to C++ and CUDA with identical results, and we send fixes to the models we work with.">
+  <meta property="og:url" content="https://xasmlab.github.io/">
+  <meta property="og:image" content="https://xasmlab.github.io/assets/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="XASMLAB. Weather models in C++ and CUDA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/intro.js" data-auto></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/wind.js" defer></script>
   <script src="assets/mesh.js" defer></script>
   <script src="assets/cells.js" defer></script>
+  <script src="assets/field.js" defer></script>
+  <script src="assets/explain.js" defer></script>
+  <script src="assets/page.js" defer></script>
 </head>
-<body class="home">
+<body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <button class="pill" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
-  <nav id="navigation" aria-label="Main">
-    <a class="pill" href="#projects">Projects</a>
-    <a class="pill" href="#method">Method</a>
-    <a class="pill" href="#upstream">Upstream</a>
-    <a class="pill" href="#members">Members</a>
-    <a class="pill" href="#contact">Contact</a>
-  </nav>
-  <a class="brand" href="index.html" aria-label="XASMLAB home">
+  <div class="brand-line">
+  <a class="brand" href="#top" aria-label="XASMLAB home">
     <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
       <title>XASMLAB</title>
       <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
@@ -33,6 +45,16 @@
       <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
     </svg>
   </a>
+  </div>
+<header>
+  <button class="pill" id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+  <nav id="navigation" aria-label="Main">
+    <a class="pill" href="#projects">Projects</a>
+    <a class="pill" href="#verification">Verification</a>
+    <a class="pill" href="#performance">Performance</a>
+    <a class="pill" href="#upstream">Upstream</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
   <button class="pill icon" id="theme" aria-label="Switch to light mode" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
   </button>
@@ -51,86 +73,120 @@
     <span>CPPMPAS</span>
   </a>
   <div class="controls">
-    <button id="motion" class="pill icon" aria-label="Pause image motion" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
-    </button>
     <a href="#main" class="pill down">Scroll down <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
     <button class="pill" id="colour" hidden>Mono</button>
   </div>
 </div>
+<div class="bar"></div>
 <main id="main">
+  <h1 class="hidden">Xassembly Laboratory</h1>
   <div class="intro">
-    <h1>Xassembly Laboratory</h1>
-    <p class="summary">We port weather models to C++ and CUDA with identical results, and we send fixes to the models we work with.</p>
-  </div>
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="pair projects">
-      <article>
-        <h3>CPPWRF</h3>
-        <p>A C++20 and CUDA port of WRF-ARW 4.8.0. Results match WRF bit for bit in verified FP32 and FP64 configurations on CPU and NVIDIA GPU.</p>
-        <p class="release">Release <strong>v1.8.6</strong> <time datetime="2026-12-22">22 Dec 2026</time></p>
-        <div class="links"><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a><a href="https://cppwrf.org">cppwrf.org</a></div>
-      </article>
-      <article>
-        <h3>CPPMPAS</h3>
-        <p>A C++20 and CUDA port of MPAS-Atmosphere 8.4.2. Results match the Fortran model bit for bit in verified configurations on CPU and NVIDIA GPU.</p>
-        <p class="release">Release <strong>v1.2.2</strong> <time datetime="2026-12-23">23 Dec 2026</time></p>
-        <div class="links"><a href="https://github.com/Xassemblianist/CPPMPAS">GitHub</a></div>
-      </article>
+    <p class="lead">We port weather models to C++ and CUDA with identical results, and we send fixes to the models we work with.</p>
+    <div class="news">
+      <h2>Latest</h2>
+      <ul>
+        <li><time datetime="2026-12-29">29 Dec</time> <a href="https://github.com/MPAS-Dev/MPAS-Model/issues/1569">MPAS issue: integer overflow in SMIOL transfers</a></li>
+        <li><time datetime="2026-12-28">28 Dec</time> <a href="https://github.com/wrf-model/WRF/pull/2554">WRF pull request: absorbing ice and snow layers in RRTMG shortwave</a></li>
+        <li><time datetime="2026-12-23">23 Dec</time> <a href="https://github.com/Xassemblianist/CPPMPAS">CPPMPAS v1.2.2</a></li>
+        <li><time datetime="2026-12-22">22 Dec</time> <a href="https://github.com/Xassemblianist/CPPWRF/releases/tag/v1.8.6">CPPWRF v1.8.6</a></li>
+      </ul>
     </div>
+  </div>
+
+  <section id="projects">
+    <article class="project">
+      <div class="object" data-study="0" data-zoom=".98"><canvas tabindex="0" role="img" aria-label="Wind drawn as a turning knot of streamlines. Drag or use the arrow keys to rotate."></canvas></div>
+      <div>
+        <h2>CPPWRF</h2>
+        <p>A C++20 and CUDA port of WRF-ARW 4.8.0. Results match WRF bit for bit in verified FP32 and FP64 configurations on CPU and NVIDIA GPU. It reads WRF’s <code>wrfinput</code> and <code>wrfbdy</code> and writes <code>wrfout</code> and <code>wrfrst</code>.</p>
+        <dl>
+          <dt>Release</dt><dd>v1.8.6, <time datetime="2026-12-22">22 December 2026</time></dd>
+          <dt>Runs on</dt><dd>OpenMP CPUs and NVIDIA GPUs</dd>
+          <dt>Precision</dt><dd>FP64 and FP32</dd>
+          <dt>License</dt><dd>GPL-3.0-or-later</dd>
+        </dl>
+        <p class="go"><a class="button" href="https://cppwrf.org">cppwrf.org</a> <a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a> <a href="https://cppwrf.org/docs.html">Documentation</a></p>
+      </div>
+    </article>
+    <article class="project flip">
+      <div class="object" data-study="2" data-zoom="1.12"><canvas tabindex="0" role="img" aria-label="A globe of hexagonal cells that part and close. Drag or use the arrow keys to rotate."></canvas></div>
+      <div>
+        <h2>CPPMPAS</h2>
+        <p>A C++20 and CUDA port of MPAS-Atmosphere 8.4.2. Results match the Fortran model bit for bit in verified configurations on CPU and NVIDIA GPU.</p>
+        <dl>
+          <dt>Release</dt><dd>v1.2.2, <time datetime="2026-12-23">23 December 2026</time></dd>
+          <dt>Runs on</dt><dd>CPUs and NVIDIA GPUs</dd>
+          <dt>Precision</dt><dd>FP64 and FP32</dd>
+          <dt>License</dt><dd>GPL-3.0</dd>
+        </dl>
+        <p class="go"><a class="button" href="https://github.com/Xassemblianist/CPPMPAS">GitHub</a></p>
+      </div>
+    </article>
   </section>
 
-  <section id="method">
-    <h2>Method</h2>
-    <div class="pair method">
-      <div>
-        <h3>Why the last bit matters</h3>
-        <p>At zero tolerance, one different bit fails the comparison. Faster code must pass the same test.</p>
-      </div>
-      <figure class="bits">
-        <div class="row"><span>Original</span><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><i>0</i></div>
-        <div class="row"><span>Port</span><i>1</i><i>0</i><i>1</i><i>1</i><i>0</i><i>0</i><i>1</i><button id="bit" aria-label="Flip last bit, currently 0" disabled>0</button></div>
-        <figcaption><b>Fig. 1</b> <label for="bit">Flip the last bit</label> <output for="bit" aria-live="polite">identical</output></figcaption>
-      </figure>
+  <section id="verification">
+    <div class="head">
+      <h2>Why the last bit matters</h2>
+      <p>At zero tolerance, one different bit fails the comparison. Faster code must pass the same test, for every compared value of every variable and output time.</p>
     </div>
+    <div class="compare">
+      <p class="sides" aria-hidden="true"><span>Original</span><span>Port</span></p>
+      <canvas role="img" aria-label="Illustration: rows of bits from the original and the port pass a line where they are compared. Now and then the last bit of a row differs and is caught"></canvas>
+      <p class="verdict"><output id="result" aria-live="off">Identical so far</output></p>
+    </div>
+    <div class="figures">
+      <div><b>1,175</b><p>CPU suite checks passed for CPPWRF v1.8.6: 1,173 against WRF at tolerance 0, and 2 self-consistency checks.</p></div>
+      <div><b>217 / 217</b><p>selected CUDA FP64 cases matched WRF real*8. 42 more cases with changed kernels passed on the CPU but did not run on the GPU.</p></div>
+      <div><b>50 / 50</b><p>selected CUDA FP32 identity cases matched WRF real*4.</p></div>
+    </div>
+    <p class="after"><a href="https://cppwrf.org/verification.html">Method, coverage and known limits</a></p>
+  </section>
+
+  <section id="performance">
+    <div class="head">
+      <h2>One GPU against a full CPU node</h2>
+      <p>CPPWRF v1.8.1 on one RTX PRO 6000 Blackwell, compared with the best WRF v4.8.0 run at the same precision on a 176-vCPU Google Cloud node. Steady stepping, no output.</p>
+    </div>
+    <div class="chart" role="img" aria-label="Speed-up over WRF by case. FP32 identity: C1 6.02, C2 6.73, C3 4.42, C4 8.09, M15 6.29, L15 6.39 times. FP64: C1 2.54, C2 2.95, C3 1.78, C4 3.03, M15 3.01, L15 3.08 times.">
+      <p class="key"><span class="k32">FP32 identity</span> <span class="k64">FP64</span> <span class="k1">WRF, 1×</span></p>
+      <div class="case"><span>C1</span><div><i style="--v:6.02"><b></b><span>6.02×</span></i><i style="--v:2.54"><b></b><span>2.54×</span></i></div></div>
+      <div class="case"><span>C2</span><div><i style="--v:6.73"><b></b><span>6.73×</span></i><i style="--v:2.95"><b></b><span>2.95×</span></i></div></div>
+      <div class="case"><span>C3</span><div><i style="--v:4.42"><b></b><span>4.42×</span></i><i style="--v:1.78"><b></b><span>1.78×</span></i></div></div>
+      <div class="case"><span>C4</span><div><i style="--v:8.09"><b></b><span>8.09×</span></i><i style="--v:3.03"><b></b><span>3.03×</span></i></div></div>
+      <div class="case"><span>M15</span><div><i style="--v:6.29"><b></b><span>6.29×</span></i><i style="--v:3.01"><b></b><span>3.01×</span></i></div></div>
+      <div class="case"><span>L15</span><div><i style="--v:6.39"><b></b><span>6.39×</span></i><i style="--v:3.08"><b></b><span>3.08×</span></i></div></div>
+    </div>
+    <p class="after"><a href="https://cppwrf.org/performance.html">Full benchmark, cost and conditions</a> <span>Measured 7 December 2026</span></p>
   </section>
 
   <section id="upstream">
-    <h2>Upstream fixes and reports</h2>
-    <nav class="counts" aria-label="Reports by program">
-      <a href="upstream.html#wrf">WRF <span>11</span></a>
-      <a href="upstream.html#mpas">MPAS <span>8</span></a>
-      <a href="upstream.html#mitgcm">MITgcm <span>2</span></a>
-      <a href="upstream.html#gotm">GOTM <span>1</span></a>
-      <a href="upstream.html#noah">Noah-MP <span>1</span></a>
-      <a href="upstream.html#lapack">LAPACK <span>1</span></a>
-    </nav>
-    <a class="all" href="upstream.html">All fixes and reports <span aria-hidden="true">→</span></a>
-  </section>
-  <section id="members">
-    <h2>Members</h2>
-    <p>Ömer Kaan Yılmaz <a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></p>
+    <div class="head">
+      <h2>Upstream fixes and reports</h2>
+      <p>24 issues and pull requests: WRF 11, MPAS 8, MITgcm 2, GOTM 1, Noah-MP 1, LAPACK 1. These are the latest.</p>
+    </div>
+    <table>
+      <thead><tr><th>Date</th><th>Program</th><th>Title</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-29</td><td>MPAS</td><td>SMIOL: integer overflow in transfer_field can silently write or read wrong values</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/issues/1569">issue</a></td></tr>
+        <tr><td>2026-12-28</td><td>MITgcm</td><td>Curvature terms have the wrong sign on the cylindrical grid (flux form)</td><td><a href="https://github.com/MITgcm/MITgcm/issues/1070">issue</a></td></tr>
+        <tr><td>2026-12-28</td><td>WRF</td><td>RRTMG shortwave: do not treat absorbing ice and snow layers as conservative scatterers</td><td><a href="https://github.com/wrf-model/WRF/pull/2554">pull request</a></td></tr>
+        <tr><td>2026-12-28</td><td>GOTM</td><td>`iw: method: large` has no effect with the second-order closure (also in the ows_papa case)</td><td><a href="https://github.com/gotm-model/gotm/issues/91">issue</a></td></tr>
+        <tr><td>2026-12-28</td><td>MITgcm</td><td>Fix sign of curvature terms on cylindrical grid (pkg/mom_fluxform)</td><td><a href="https://github.com/MITgcm/MITgcm/pull/1071">pull request</a></td></tr>
+        <tr><td>2026-12-24</td><td>MPAS</td><td>Do not skip the receives of a task with nothing to send in mpas_halo</td><td><a href="https://github.com/MPAS-Dev/MPAS-Model/pull/1568">pull request</a></td></tr>
+      </tbody>
+    </table>
+    <p class="after"><a href="upstream.html">All 24 fixes and reports</a></p>
   </section>
 </main>
 <footer id="contact">
-  <div class="contact"><h2>Contact</h2><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a></div>
-  <div class="legal">
-    <a href="index.html">
-      <svg class="wordmark" role="img" aria-label="XASMLAB" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1.5 719 103" fill="currentColor" fill-rule="evenodd">
-        <title>XASMLAB</title>
-        <path d="M2 0H23C35 17 43 30 47 39C51 30 59 17 71 0H92L67 36Q60 46 57 49Q61 53 68 63L94 100H72C59 81 51 68 47 59C43 68 35 81 22 100H0L26 63Q33 53 37 49Q34 46 27 36Z"/>
-        <path transform="translate(101)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
-        <path transform="translate(211)" d="M0 85L11 72C20 80 30 85 43 85C54 85 61 80 61 73C61 65 56 62 38 58C14 53 4 45 4 28C4 11 19 -1.5 40 -1.5C55 -1.5 67 3 77 11L67 25C58 18 49 15 39 15C29 15 23 20 23 27C23 34 28 37 47 42C70 47 80 55 80 72C80 90 65 101.5 42 101.5C26 101.5 11 96 0 85Z"/>
-        <path transform="translate(310)" d="M0 100V0H20L53 53L86 0H106V100H88V29L54 82H52L18 29V100Z"/>
-        <path d="M440 0H459V83H511V100H440Z"/>
-        <path transform="translate(519)" d="M0 100L42 0H60L102 100H82L72 75H29L19 100ZM35 59H66L50.5 20Z"/>
-        <path transform="translate(637)" d="M0 0H44C65 0 77 10 77 26Q77 41 63 48Q82 54 82 72C82 90 68 100 45 100H0ZM18 16V42H42C53 42 59 37 59 29S53 16 42 16ZM18 57V84H45C57 84 63 79 63 70.5S57 57 45 57Z"/>
-      </svg>
-      <span>— Xassembly Laboratory</span>
-    </a>
-    <p>The projects are GPL-3.0 (see each repository).<br>Developed with help from AI coding assistants.</p>
+  <div>
+    <h2>Xassembly Laboratory</h2>
+    <p id="members">Ömer Kaan Yılmaz<br><a href="mailto:omer@cppwrf.org">omer@cppwrf.org</a><br><a href="https://github.com/Xassemblianist">GitHub profile</a></p>
   </div>
+  <nav aria-label="CPPWRF"><h2>CPPWRF</h2><a href="https://cppwrf.org">Website</a><a href="https://cppwrf.org/docs.html">Documentation</a><a href="https://cppwrf.org/verification.html">Verification</a><a href="https://cppwrf.org/performance.html">Performance</a><a href="https://github.com/Xassemblianist/CPPWRF">GitHub</a></nav>
+  <nav aria-label="CPPMPAS"><h2>CPPMPAS</h2><a href="https://github.com/Xassemblianist/CPPMPAS">GitHub</a></nav>
+  <nav id="publications" aria-label="Publications"><h2>Publications</h2><a href="https://cppwrf.org/performance.html#paper">Model description, submitted to GMD</a><a href="https://doi.org/10.5281/zenodo.24442751">Software archive on Zenodo</a><a href="https://cppwrf.org/cite.html">How to cite CPPWRF</a></nav>
+  <p class="legal">The projects are GPL-3.0 (see each repository). WRF® is a registered trademark of UCAR. CPPWRF is independent of NCAR and UCAR. Developed with help from AI coding assistants.</p>
 </footer>
 </body>
 </html>
